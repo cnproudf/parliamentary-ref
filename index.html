@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A premium, lightweight, interactive parliamentary procedure quick-reference tool based on Robert's Rules of Order Newly Revised (12th ed).">
+  <title>ParliQuick | Parliamentary Procedure Reference</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Background Decorative Orbs -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-main">
+        <div class="logo-area">
+          <div class="gavel-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m14 13-8.3 8.3c-.8.8-2 .8-2.8 0a2 2 0 0 1 0-2.8L11.2 10" />
+              <path d="m16 19 4-4" />
+              <path d="m11 14 3-3" />
+              <path d="M19.5 6.5 17 4" />
+              <path d="m8.5 17.5 2.5-2.5" />
+              <path d="m21 12-5-5 1.5-1.5a3 3 0 0 1 4.2 0l1 1a3 3 0 0 1 0 4.2L21 12Z" />
+            </svg>
+          </div>
+          <div class="logo-text">
+            <h1>ParliQuick</h1>
+            <span class="sub-logo">Robert's Rules of Order Newly Revised (12th ed)</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <!-- Light/Dark Mode Toggle -->
+          <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark/light mode">
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="app-nav" aria-label="Main Navigation">
+        <button id="tab-matrix" class="nav-tab active" data-tab="matrix" aria-selected="true" role="tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M3 9h18" />
+            <path d="M9 21V9" />
+          </svg>
+          Motions Matrix
+        </button>
+        <button id="tab-situations" class="nav-tab" data-tab="situations" aria-selected="false" role="tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <path d="M12 17h.01" />
+          </svg>
+          What's My Situation?
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content Panels -->
+    <main class="app-main-content">
+      
+      <!-- Panel 1: Motions Matrix -->
+      <section id="panel-matrix" class="tab-panel active" role="tabpanel" aria-labelledby="tab-matrix">
+        <div class="panel-header-controls">
+          <div class="search-box-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="text" id="search-motions" placeholder="Search motions (e.g. Amend, Adjourn, Second...)" aria-label="Search motions">
+            <button id="clear-motions-search" class="clear-search-btn" aria-label="Clear search" style="display: none;">&times;</button>
+          </div>
+          
+          <div class="filter-pills" id="category-filters" role="group" aria-label="Filter by Motion Category">
+            <button class="filter-pill active" data-category="all">All Motions</button>
+            <button class="filter-pill" data-category="Privileged">Privileged</button>
+            <button class="filter-pill" data-category="Subsidiary">Subsidiary</button>
+            <button class="filter-pill" data-category="Incidental">Incidental</button>
+            <button class="filter-pill" data-category="Bring Again">Bring Again</button>
+          </div>
+        </div>
+
+        <!-- Order of Precedence Info Card -->
+        <div class="info-banner" id="precedence-banner">
+          <div class="info-banner-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 9v4" />
+              <path d="M12 17h.01" />
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            </svg>
+          </div>
+          <div class="info-banner-content">
+            <p><strong>Order of Precedence:</strong> Privileged and Subsidiary motions are listed from highest precedence (top) to lowest (bottom). A motion can be introduced only if it is higher than the currently pending motion.</p>
+          </div>
+          <button class="info-banner-close" aria-label="Dismiss banner">&times;</button>
+        </div>
+
+        <!-- Motions Table Card -->
+        <div class="card table-card">
+          <div class="table-scroll-wrapper">
+            <table class="motions-table" id="motions-table-element">
+              <thead>
+                <tr>
+                  <th scope="col" class="col-precedence">Precedence</th>
+                  <th scope="col" class="col-motion">Motion</th>
+                  <th scope="col" class="col-say">You Say (Form)</th>
+                  <th scope="col" class="col-interrupt">Interrupt Speaker?</th>
+                  <th scope="col" class="col-second">Second?</th>
+                  <th scope="col" class="col-debate">Debatable?</th>
+                  <th scope="col" class="col-amend">Amendable?</th>
+                  <th scope="col" class="col-vote">Vote Required</th>
+                </tr>
+              </thead>
+              <tbody id="motions-table-body">
+                <!-- Dynamically Rendered -->
+              </tbody>
+            </table>
+          </div>
+          <div class="no-results-msg" id="motions-no-results" style="display: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="m15 9-6 6" />
+              <path d="m9 9 6 6" />
+            </svg>
+            <p>No motions match your search criteria.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 2: What's My Situation? -->
+      <section id="panel-situations" class="tab-panel" role="tabpanel" aria-labelledby="tab-situations">
+        <div class="split-layout">
+          <!-- Left Column: Situation List -->
+          <div class="split-sidebar">
+            <div class="search-box-wrapper">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input type="text" id="search-situations" placeholder="Search scenarios (e.g. change wording, stop debate...)" aria-label="Search scenarios">
+              <button id="clear-situations-search" class="clear-search-btn" aria-label="Clear search" style="display: none;">&times;</button>
+            </div>
+            
+            <div class="situation-list" id="situations-list-container" role="listbox" aria-label="Meeting Situations">
+              <!-- Dynamically Rendered -->
+            </div>
+            
+            <div class="no-results-msg" id="situations-no-results" style="display: none;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="m15 9-6 6" />
+                <path d="m9 9 6 6" />
+              </svg>
+              <p>No situations match your search.</p>
+            </div>
+          </div>
+
+          <!-- Right Column: Detail View -->
+          <div class="split-detail" id="situation-detail-pane">
+            <!-- Dynamic Placeholder or Active Content -->
+            <div class="detail-placeholder">
+              <div class="placeholder-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <path d="M9 15h6" />
+                  <path d="M9 11h6" />
+                  <path d="M9 19h6" />
+                </svg>
+              </div>
+              <h3>Select a Situation</h3>
+              <p>Choose a scenario from the list on the left to see the correct parliamentary procedure, required votes, and exact wording to use.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <p>Based on <strong>Robert's Rules of Order Newly Revised (12th ed)</strong>.</p>
+        <p class="footer-credit">Quick reference guide adaptation based on charts by Jim Slaughter, CPP-T, PRP.</p>
+        <p class="footer-disclaimer">Disclaimer: This tool is for quick-reference. Consult Robert's Rules of Order Newly Revised (12th ed) for complex parliamentary rulings.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JavaScript Entry Point -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
